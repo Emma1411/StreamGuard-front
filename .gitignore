@@ -1,31 +1,52 @@
-Dépendances
 
+# ==============================
+# Dependencies
+# ==============================
 node_modules/
 
-Builds
+# ==============================
+# Build outputs
+# ==============================
+dist/
+build/
+coverage/
 
-dist/ build/ coverage/
+# ==============================
+# Environment variables
+# ==============================
+.env
+.env.*
+!.env.example
 
-Variables d'environnement
+# ==============================
+# Logs
+# ==============================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-.env .env.* !.env.example
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-Logs
+# ==============================
+# IDE and editors
+# ==============================
+.idea/
+.vscode/
 
-.log npm-debug.log yarn-debug.log* pnpm-debug.log*
+# ==============================
+# Temporary files and cache
+# ==============================
+*.tmp
+*.temp
+.cache/
 
-Système
-
-.DS_Store Thumbs.db Desktop.ini
-
-IDE
-
-.idea/ .vscode/
-
-Fichiers temporaires
-
-*.tmp *.temp .cache/
-
-TypeScript
-
+# ==============================
+# TypeScript
+# ==============================
 *.tsbuildinfo

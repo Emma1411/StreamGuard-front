@@ -1,0 +1,26 @@
+.stage { position: relative; height: 400px; overflow: hidden; }
+.host { position: absolute; inset: 0; }
+.overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.label { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; pointer-events: none; will-change: transform; }
+.labelTitle { padding: 2px 8px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.9); color: var(--color-text); font-family: var(--font-mono); font-size: 11px; font-weight: 600; box-shadow: var(--shadow-card); }
+.labelValue { color: var(--color-primary-strong); font-family: var(--font-mono); font-size: 11px; text-shadow: 0 0 6px #fff; }
+
+/* étiquettes de partitions : visibles seulement en mode « Topologie » */
+.partition { display: none; }
+.partition .labelTitle { padding: 0 6px; border: 0; background: var(--color-primary-soft); color: var(--color-primary-strong); font-size: 10px; box-shadow: none; }
+.overlay[data-topology="on"] .partition { display: flex; }
+
+.legend { position: absolute; left: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 4px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.88); color: var(--color-text-muted); font-size: 11px; pointer-events: none; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; }
+.dotMessage { background: var(--color-primary); }
+.dotValidated { background: #0e9aa7; }
+.dotAlert { background: var(--rule-travel); }
+.dotReject { background: var(--color-warn); }
+
+.hint { position: absolute; right: 14px; bottom: 12px; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.88); border: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 11px; pointer-events: none; }
+
+.tooltip { position: absolute; z-index: 5; width: 280px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--color-navy); color: var(--color-code-text); font-size: 12px; line-height: 1.5; box-shadow: var(--shadow-pop); pointer-events: none; transform: translate(14px, 14px); }
+.tooltip strong { display: block; color: #fff; font-family: var(--font-mono); }
+.tooltip span { display: block; color: #b9c8ea; }

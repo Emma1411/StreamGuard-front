@@ -1,0 +1,22 @@
+.wrap { position: relative; display: inline-flex; color: var(--color-text-muted); cursor: help; }
+.tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: 260px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-navy);
+  color: var(--color-code-text);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast);
+}
+.wrap:hover .tip,
+.wrap:focus .tip { opacity: 1; }

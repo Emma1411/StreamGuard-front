@@ -1,0 +1,2 @@
+.shell { display: flex; min-height: 100vh; flex-direction: column; }
+.main { display: flex; flex: 1; flex-direction: column; gap: var(--space-5); width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--page-pad); }

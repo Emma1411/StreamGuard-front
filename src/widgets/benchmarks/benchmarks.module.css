@@ -1,0 +1,27 @@
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.bannerIcon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-lg); background: var(--color-primary-soft); color: var(--color-primary); }
+.bannerText { flex: 1; min-width: 260px; }
+.bannerText .eyebrow { display: block; margin-bottom: 2px; }
+.bannerText p { font-size: var(--text-base); }
+.bannerText strong { color: var(--color-primary-strong); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.tableHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); }
+.tableTitle { font-size: var(--text-md); font-weight: 600; }
+.muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+.nameCell { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-weight: 600; }
+.cpuCell { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 130px; }
+.cpuBar { flex: 1; height: 6px; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-surface-3); }
+.cpuFill { display: block; height: 100%; background: var(--color-primary); }
+.cpuHot { background: var(--color-danger); }
+.foot { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--text-xs); }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 1000px) { .charts { grid-template-columns: 1fr; } }
+.chartTitle { margin-bottom: var(--space-1); font-size: var(--text-md); font-weight: 600; }
+.chartSub { margin-bottom: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+.noteBox { display: flex; gap: var(--space-3); }
+.noteBox svg { flex: none; color: var(--color-primary); }
+.noteBox p { font-size: var(--text-sm); }
+.noteBox small { display: block; margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-xs); }
+.infoGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); }
+.infoCard h3 { margin-bottom: var(--space-2); font-size: var(--text-md); }
+.infoCard p { color: var(--color-text-muted); font-size: var(--text-sm); }

@@ -1,0 +1,24 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-faint); }
+.live .dot { background: var(--color-teal); animation: pulse 2s infinite; }
+.live strong { color: var(--color-teal); }
+.connecting .dot,
+.reconnecting .dot { background: var(--color-warn); }
+.offline .dot { background: var(--color-danger); }
+.offline strong { color: var(--color-danger); }
+.api { padding-left: var(--space-2); border-left: 1px solid var(--color-border); color: var(--color-text-muted); }
+.apiWarn { color: var(--color-danger); }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+}

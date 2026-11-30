@@ -1,0 +1,69 @@
+/* ---- scène ---- */
+.scene { overflow: hidden; }
+.sceneBar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); background: var(--color-surface-2); }
+.sceneChip { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-primary-soft); color: var(--color-primary-strong); font-family: var(--font-mono); font-size: var(--text-xs); }
+.spacer { flex: 1; }
+.canvas { min-height: 300px; background: radial-gradient(circle at 50% 0%, #ffffff, var(--color-surface-2)); }
+
+/* ---- schéma 2D de repli ---- */
+.svg { display: block; width: 100%; height: auto; }
+.svgNode { stroke-width: 1.5; }
+.nodeTopic { fill: var(--color-surface); stroke: var(--color-border-strong); }
+.nodeStage { fill: var(--color-primary-soft); stroke: var(--color-primary); }
+.nodeDlq { fill: var(--color-warn-soft); stroke: #e0b36a; }
+.nodeAlerts { fill: var(--color-danger-soft); stroke: #f0b4b4; }
+.svgTitle { fill: var(--color-text); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+.svgLine { fill: var(--color-text-muted); font-family: var(--font-mono); font-size: 10.5px; }
+.arrow { stroke: var(--color-border-strong); stroke-width: 1.5; }
+.flowLine { stroke: var(--color-primary); stroke-width: 2; stroke-dasharray: 6 6; animation: flow linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+
+/* ---- cartes des nœuds ---- */
+.nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); }
+.nodeCard { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.nodeHead { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dotTopic { background: var(--color-primary); }
+.dotStage { background: var(--color-teal); }
+.dotDlq { background: var(--color-warn); }
+.dotAlerts { background: var(--color-danger); }
+.nodeValue { font-family: var(--font-mono); font-size: var(--text-md); font-weight: 600; }
+.nodeFoot { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--text-xs); }
+
+/* ---- étages ---- */
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .stages { grid-template-columns: 1fr; } }
+.stage { display: flex; flex-direction: column; gap: var(--space-3); }
+.stageHead { display: flex; align-items: center; justify-content: space-between; }
+.stageStep { padding: 2px 8px; border-radius: var(--radius-sm); background: var(--color-surface-2); color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+.stageName { font-size: var(--text-md); font-weight: 600; }
+.stageMetric { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 600; color: var(--color-primary-strong); }
+.stageMetric small { margin-left: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 400; }
+.stageRows { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-2); font-size: var(--text-xs); }
+.stageRow { display: flex; justify-content: space-between; gap: var(--space-3); }
+.stageRow span:first-child { color: var(--color-text-muted); }
+.stageRow strong { font-family: var(--font-mono); }
+
+/* ---- graphiques ---- */
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 1000px) { .charts { grid-template-columns: 1fr; } }
+.chartHead { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.chartTitle { font-size: var(--text-md); font-weight: 600; }
+.chartSub { color: var(--color-text-muted); font-size: var(--text-sm); }
+.bigValue { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 600; color: var(--color-primary-strong); text-align: right; }
+.bigValue small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 400; }
+.triplet { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: var(--space-3); }
+.tripletItem { padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-surface-2); text-align: center; }
+.tripletItem span { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
+.tripletItem strong { font-family: var(--font-mono); }
+.waiting { display: grid; place-items: center; height: 220px; color: var(--color-text-muted); font-size: var(--text-sm); }
+.note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-xs); }
+
+/* ---- règles ---- */
+.rules { display: flex; flex-direction: column; gap: var(--space-2); }
+.ruleRow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 160px; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-2); }
+@media (max-width: 700px) { .ruleRow { grid-template-columns: 1fr; } }
+.ruleTrack { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-surface-3); }
+.ruleFill { height: 100%; border-radius: inherit; }
+.ruleCount { font-family: var(--font-mono); font-size: var(--text-sm); text-align: right; }

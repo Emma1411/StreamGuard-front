@@ -1,0 +1,10 @@
+.card {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.padded { padding: var(--space-5); }
+.tinted { background: var(--color-surface-2); box-shadow: none; }
+.danger { background: var(--color-danger-soft); border-color: #f5c6c6; }

@@ -1,0 +1,20 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.primary { background: var(--color-primary-soft); color: var(--color-primary-strong); }
+.teal { background: var(--color-teal-soft); color: var(--color-teal); }
+.ok { background: var(--color-ok-soft); color: var(--color-ok); }
+.danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.warn { background: var(--color-warn-soft); color: var(--color-warn); }
+.indigo { background: var(--color-indigo-soft); color: var(--color-indigo); }

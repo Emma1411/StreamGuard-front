@@ -1,11 +1,14 @@
-import { Search } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
+import { ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorBanner } from "@/components/ErrorBanner";
+import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/Skeleton";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
+import { comptePath, PATHS } from "@/routes/paths";
 import { accountCleared } from "@/slices/accountSlice";
 import { loadAccount } from "@/thunks/accountThunks";
 import { AccountAlertsTable } from "@/widgets/compte/AccountAlertsTable";
@@ -19,8 +22,9 @@ import styles from "@/widgets/compte/compte.module.css";
 
 export default function ComptePage() {
   const dispatch = useAppDispatch();
-  const [params, setParams] = useSearchParams();
-  const id = params.get("id") ?? "";
+  const navigate = useNavigate();
+  const { accountId } = useParams<{ accountId: string }>();
+  const id = accountId ?? "";
   const [tick, setTick] = useState(0);
   const { profile, alerts, status, error } = useAppSelector((state) => state.account);
 
@@ -38,10 +42,21 @@ export default function ComptePage() {
 
   return (
     <>
+      <PageHeader
+        eyebrow="Direct / Compte"
+        title="Détail d'un compte"
+        subtitle="Profil publié par le detector et alertes associées."
+        actions={
+          <ButtonLink to={PATHS.direct} icon={<ArrowLeft size={16} />}>
+            Retour à Direct
+          </ButtonLink>
+        }
+      />
+
       <AccountSearchBar
         accountId={id}
         loading={loading}
-        onSubmit={(value) => setParams(value ? { id: value } : {})}
+        onSubmit={(value) => navigate(comptePath(value || undefined))}
         onRefresh={refresh}
       />
 
@@ -49,7 +64,7 @@ export default function ComptePage() {
         <EmptyState
           icon={<Search size={22} />}
           title="Aucun compte sélectionné"
-          description="Saisis un identifiant de compte haché, ou clique sur un compte dans le flux de la page Direct."
+          description="Saisis un identifiant de compte haché, ou clique sur « Voir le compte » depuis la page Direct."
         />
       )}
 

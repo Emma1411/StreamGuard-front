@@ -10,7 +10,7 @@ import { RuleBadge } from "@/components/RuleBadge";
 import { Skeleton } from "@/components/Skeleton";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { useProfile } from "@/hooks/useProfile";
-import { PATHS } from "@/routes/paths";
+import { comptePath } from "@/routes/paths";
 import { selectSelectedAlert } from "@/slices/alertsSlice";
 import { alertSelected } from "@/slices/uiSlice";
 import { alertLatencyMs, parseAmountReason, scoreHint } from "@/utils/alerts";
@@ -136,7 +136,7 @@ export function EventInspector() {
         <div className={styles.inspectorActions}>
           <ButtonLink
             variant="primary"
-            to={`${PATHS.compte}?id=${encodeURIComponent(alert.account_id)}`}
+            to={comptePath(alert.account_id)}
           >
             Voir le compte
           </ButtonLink>

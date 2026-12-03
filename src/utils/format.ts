@@ -52,3 +52,11 @@ export function fmtRelative(iso: string, now: Date = new Date()): string {
 
 export const fmtSec = (n: number | null | undefined, digits = 1): string =>
   isNum(n) ? `${fmtDec(n, digits)} s` : "—";
+
+export const fmtUtcMs = (iso: string): string => `${iso.slice(11, 23)} UTC`;
+
+export function fmtDelta(ms: number): string {
+  const sign = ms < 0 ? "−" : "+";
+  const abs = Math.abs(ms);
+  return abs < 1000 ? `${sign}${fmtInt(abs)} ms` : `${sign}${fmtDec(abs / 1000, 1)} s`;
+}

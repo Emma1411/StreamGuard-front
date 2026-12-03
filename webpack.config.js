@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
 import CopyPlugin from "copy-webpack-plugin";
 import "dotenv/config";
 import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
@@ -11,8 +12,9 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const apiUrl = process.env.API_URL ?? "/api";
 const devApiTarget = process.env.DEV_API_TARGET ?? "http://localhost:8000";
 
-export default (_env, argv) => {
+export default (env, argv) => {
   const isProd = argv.mode === "production";
+  const demo = Boolean(env && env.demo) || process.env.DEMO_MODE === "true";
   const styleLoader = isProd ? MiniCssExtractPlugin.loader : "style-loader";
 
   return {
@@ -42,12 +44,13 @@ export default (_env, argv) => {
           use: {
             loader: "ts-loader",
             options: {
-              transpileOnly: true, // les types sont vérifiés par ForkTsCheckerWebpackPlugin
+              transpileOnly: true,
               configFile: path.resolve(root, "tsconfig.app.json"),
               compilerOptions: { noEmit: false },
             },
           },
         },
+        // CSS Modules : fichiers *.module.css
         {
           test: /\.module\.css$/,
           use: [
@@ -55,9 +58,9 @@ export default (_env, argv) => {
             {
               loader: "css-loader",
               options: {
-                esModule: true,
                 modules: {
                   namedExport: false,
+                  exportLocalsConvention: "as-is",
                   localIdentName: isProd
                     ? "[hash:base64:6]"
                     : "[name]__[local]--[hash:base64:4]",
@@ -66,6 +69,7 @@ export default (_env, argv) => {
             },
           ],
         },
+
         {
           test: /\.css$/,
           exclude: /\.module\.css$/,
@@ -93,6 +97,7 @@ export default (_env, argv) => {
       }),
       new webpack.DefinePlugin({
         "process.env.API_URL": JSON.stringify(apiUrl),
+        "process.env.DEMO_MODE": JSON.stringify(demo ? "true" : "false"),
       }),
       new ForkTsCheckerWebpackPlugin({
         typescript: { configFile: path.resolve(root, "tsconfig.app.json") },
@@ -119,10 +124,10 @@ export default (_env, argv) => {
     },
     performance: { hints: false },
     devServer: {
-      port: 5173, // l'origine autorisée par le CORS de l'API
+      port: 5173,
       hot: true,
       historyApiFallback: true,
-      compress: false, // par précaution : la compression pourrait bufferiser le flux SSE
+      compress: false,
       proxy: [
         {
           context: ["/api"],

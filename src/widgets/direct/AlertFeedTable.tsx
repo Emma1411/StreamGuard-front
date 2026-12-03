@@ -9,13 +9,12 @@ import { RuleBadge } from "@/components/RuleBadge";
 import { PAGE_SIZE } from "@/data/settings";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import type { Alert } from "@/interfaces";
-import { PATHS } from "@/routes/paths";
+import { comptePath } from "@/routes/paths";
 import { selectAllAlerts, selectVisibleAlerts } from "@/slices/alertsSlice";
 import { alertSelected } from "@/slices/uiSlice";
 import { alertLatencyMs, isHighScore } from "@/utils/alerts";
 import { cn } from "@/utils/cn";
 import { fmtDec, fmtInt, fmtMs, fmtTime, shortId } from "@/utils/format";
-
 import styles from "./direct.module.css";
 
 const LIVE_WINDOW_MS = 5000; // une alerte détectée il y a moins de 5 s est « nouvelle » (surbrillance)
@@ -83,7 +82,7 @@ export function AlertFeedTable() {
       render: (alert) => (
         <Link
           className={styles.accountLink}
-          to={`${PATHS.compte}?id=${encodeURIComponent(alert.account_id)}`}
+          to={comptePath(alert.account_id)}
           onClick={(event) => event.stopPropagation()}
         >
           {shortId(alert.account_id)}

@@ -14,4 +14,4 @@ declare module "*.png" {
 }
 
 // remplacé à la compilation par DefinePlugin (webpack.config.js)
-declare const process: { env: { API_URL?: string } };
+declare const process: { env: { API_URL?: string; DEMO_MODE?: string } };

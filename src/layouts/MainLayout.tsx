@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 
+import { DemoBanner } from "@/components/DemoBanner";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { useAppSelector } from "@/hooks/redux";
 
@@ -14,6 +15,7 @@ export function MainLayout() {
     <div className={styles.shell}>
       <Navbar />
       <main className={styles.main}>
+        <DemoBanner />
         {apiError && (
           <ErrorBanner
             message="API injoignable : les valeurs affichées peuvent être périmées."

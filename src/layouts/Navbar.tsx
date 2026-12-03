@@ -23,7 +23,6 @@ export function Navbar() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === PATHS.direct}
               className={({ isActive }) => cn(styles.tab, isActive && styles.active)}
             >
               {item.label}

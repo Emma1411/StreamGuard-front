@@ -12,3 +12,7 @@ export const PROFILE_CYCLE = 20; // le detector publie le profil toutes les 20 t
 export const LAG_COMMIT_SECONDS = 0.5; // commit_interval de l'exactly-once
 export const LATENCY_REFERENCE_MS = 1000; // repère visuel de la carte de latence, non contractuel
 export const TESTED_BROKERS = 1;
+export const DEMO_LINKS: { repo: string; video: string } = {
+  repo: "https://github.com/Emma1411/StreamGuard-backend.git",
+  video: ""
+};

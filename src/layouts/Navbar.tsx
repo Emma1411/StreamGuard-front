@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-import logoMark from "@/assets/logo/logo-mark.svg";
+import logoMark from "@/assets/logo/logosg.png";
 import { NAV_ITEMS } from "@/data/navigation";
 import { PATHS } from "@/routes/paths";
 import { cn } from "@/utils/cn";
